@@ -439,7 +439,7 @@ function initContactForm() {
 
 /* WhatsApp Helper Function */
 function sendToWhatsApp(message) {
-  const whatsappNumber = '94760595115';
+  const whatsappNumber = '94775676444';
   const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 }
