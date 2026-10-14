@@ -419,36 +419,34 @@
                   stroke="#2b471c" stroke-width="0.25" />
                 <path d="M 0,0.6 L 0,-3.4" stroke="#cbf288" stroke-width="0.25" stroke-linecap="round" />
               </g>
-              <!-- Authentic Green & White US Dollar Bill Motif -->
-              <g id="roiDollarBill">
-                <!-- White Paper Margin & Outer Shadow -->
-                <rect x="-26" y="-14" width="52" height="28" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="0.75"
-                  filter="drop-shadow(0 4px 10px rgba(0,0,0,0.35))" />
-                <!-- Classic Banknote Green Outer Border -->
-                <rect x="-24" y="-12" width="48" height="24" rx="2" fill="#E8F0E6" stroke="#2D5A27"
-                  stroke-width="1.8" />
-                <!-- Intricate Engraved Inner Border -->
-                <rect x="-22" y="-10" width="44" height="20" rx="1.5" fill="#FFFFFF" stroke="#1B4D20"
-                  stroke-width="0.75" stroke-dasharray="2,0.8" />
-                <!-- Center Oval Portrait Frame -->
-                <ellipse cx="0" cy="0" rx="9" ry="8" fill="#E8F0E6" stroke="#1B4D20" stroke-width="1.2" />
-                <!-- Center Green Dollar Sign -->
-                <text x="0" y="4.5" font-family="'Times New Roman', serif" font-size="13" font-weight="bold"
-                  fill="#1B4D20" text-anchor="middle">$</text>
-                <!-- 4 Corner $ Denomination Symbols -->
-                <text x="-17" y="-4" font-family="'Times New Roman', serif" font-size="6" font-weight="bold"
-                  fill="#1B4D20" text-anchor="middle">$</text>
-                <text x="17" y="-4" font-family="'Times New Roman', serif" font-size="6" font-weight="bold"
-                  fill="#1B4D20" text-anchor="middle">$</text>
-                <text x="-17" y="7.5" font-family="'Times New Roman', serif" font-size="6" font-weight="bold"
-                  fill="#1B4D20" text-anchor="middle">$</text>
-                <text x="17" y="7.5" font-family="'Times New Roman', serif" font-size="6" font-weight="bold"
-                  fill="#1B4D20" text-anchor="middle">$</text>
-                <!-- Fine Engraved Line Accents -->
-                <line x1="-12" y1="-5" x2="-8" y2="-5" stroke="#2D5A27" stroke-width="0.6" />
-                <line x1="-12" y1="5" x2="-8" y2="5" stroke="#2D5A27" stroke-width="0.6" />
-                <line x1="8" y1="-5" x2="12" y2="-5" stroke="#2D5A27" stroke-width="0.6" />
-                <line x1="8" y1="5" x2="12" y2="5" stroke="#2D5A27" stroke-width="0.6" />
+              <!-- Luxury Brand Gold Gradients for Dollar Signs -->
+              <linearGradient id="elegantGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FCE1A2" />
+                <stop offset="25%" stop-color="#E5BF7A" />
+                <stop offset="70%" stop-color="#C99648" />
+                <stop offset="100%" stop-color="#996820" />
+              </linearGradient>
+
+              <linearGradient id="goldEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF5CE" />
+                <stop offset="50%" stop-color="#C99648" />
+                <stop offset="100%" stop-color="#69440F" />
+              </linearGradient>
+
+              <filter id="elegantGoldShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#2D1A02" flood-opacity="0.38" />
+              </filter>
+
+              <!-- Simple & Elegant Gold Dollar Sign (Anti-stretch calibrated) -->
+              <g id="roiDollarBill" filter="url(#elegantGoldShadow)" transform="scale(1, 0.75)">
+                <!-- Small Botanical Pulvinus Node Cushion anchoring to Vine -->
+                <circle cx="0" cy="0" r="1.8" fill="#3D2910" opacity="0.6" />
+
+                <!-- Elegant High-Definition Gold Dollar Sign -->
+                <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
+                  font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700"
+                  fill="url(#elegantGoldGrad)" stroke="url(#goldEdgeGrad)" stroke-width="0.35"
+                  paint-order="stroke fill">$</text>
               </g>
 
               <g id="milestoneStemPoint">
@@ -470,7 +468,7 @@
                  C 740,2110 880,2190 880,2320 
                  L 880,2380" fill="none" stroke="url(#livingVineGrad)" stroke-width="3.5" stroke-linecap="round" />
 
-            <!-- Foliage & Branch Node Sprouting Layers (Directly Rooted on the Vine Path) -->
+            <!-- Foliage & Branch Node Sprouting Layers (Balanced Organic Leaves + Golden Currency Milestone Points) -->
             <!-- STAGE 1 AREA (Top path: x: 160->680, y: 30->65) -->
             <g class="vine-leaf-sprout" data-sprout="1">
               <use href="#milestoneStemPoint" x="160" y="30" />
@@ -482,7 +480,7 @@
               <use href="#vineLeafLeft" x="235" y="24" transform="rotate(-8 235 24)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
-              <use href="#vineSproutCluster" x="280" y="26" transform="rotate(3 280 26)" />
+              <use href="#milestoneStemPoint" x="280" y="26" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
               <use href="#vineLeafRight" x="330" y="31" transform="rotate(8 330 31)" />
@@ -491,13 +489,13 @@
               <use href="#vineLeafLeft" x="380" y="38" transform="rotate(-6 380 38)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
-              <use href="#vineSproutCluster" x="430" y="44" transform="rotate(7 430 44)" />
+              <use href="#milestoneStemPoint" x="430" y="44" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
               <use href="#vineLeafRight" x="490" y="50" transform="rotate(6 490 50)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
-              <use href="#vineLeafLeft" x="550" y="56" transform="rotate(-5 550 56)" />
+              <use href="#milestoneStemPoint" x="550" y="56" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="1">
               <use href="#vineSproutCluster" x="610" y="61" transform="rotate(4 610 61)" />
@@ -508,13 +506,13 @@
 
             <!-- STAGE 2 AREA (Upper Right bend: x: 680->910->580, y: 65->260->490) -->
             <g class="vine-leaf-sprout" data-sprout="2">
-              <use href="#vineLeafRight" x="750" y="77" transform="rotate(20 750 77)" />
+              <use href="#milestoneStemPoint" x="750" y="77" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
               <use href="#vineLeafLeft" x="820" y="105" transform="rotate(-30 820 105)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
-              <use href="#vineSproutCluster" x="875" y="160" transform="rotate(50 875 160)" />
+              <use href="#milestoneStemPoint" x="875" y="160" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
               <use href="#vineLeafRight" x="905" y="210" transform="rotate(70 905 210)" />
@@ -526,13 +524,13 @@
               <use href="#vineLeafLeft" x="905" y="310" transform="rotate(-70 905 310)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
-              <use href="#vineSproutCluster" x="880" y="365" transform="rotate(-50 880 365)" />
+              <use href="#milestoneStemPoint" x="880" y="365" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
               <use href="#vineLeafRight" x="830" y="415" transform="rotate(35 830 415)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
-              <use href="#vineLeafLeft" x="760" y="450" transform="rotate(-25 760 450)" />
+              <use href="#milestoneStemPoint" x="760" y="450" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="2">
               <use href="#vineSproutCluster" x="690" y="475" transform="rotate(15 690 475)" />
@@ -543,13 +541,13 @@
 
             <!-- STAGE 3 AREA (Middle Left bend: x: 580->110->480, y: 490->750->990) -->
             <g class="vine-leaf-sprout" data-sprout="3">
-              <use href="#vineLeafLeft" x="510" y="515" transform="rotate(-15 510 515)" />
+              <use href="#milestoneStemPoint" x="510" y="515" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
               <use href="#vineLeafRight" x="420" y="540" transform="rotate(18 420 540)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
-              <use href="#vineSproutCluster" x="330" y="570" transform="rotate(-20 330 570)" />
+              <use href="#milestoneStemPoint" x="330" y="570" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
               <use href="#vineLeafLeft" x="240" y="615" transform="rotate(-40 240 615)" />
@@ -564,19 +562,19 @@
               <use href="#vineLeafLeft" x="115" y="810" transform="rotate(-70 115 810)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
-              <use href="#vineSproutCluster" x="145" y="870" transform="rotate(45 145 870)" />
+              <use href="#milestoneStemPoint" x="145" y="870" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
               <use href="#vineLeafRight" x="205" y="920" transform="rotate(30 205 920)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
-              <use href="#vineLeafLeft" x="280" y="955" transform="rotate(-20 280 955)" />
+              <use href="#milestoneStemPoint" x="280" y="955" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
               <use href="#vineSproutCluster" x="365" y="978" transform="rotate(15 365 978)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="3">
-              <use href="#vineLeafRight" x="450" y="995" transform="rotate(10 450 995)" />
+              <use href="#milestoneStemPoint" x="450" y="995" />
             </g>
 
             <!-- STAGE 4 AREA (Middle Right bend: x: 480->890->490, y: 990->1260->1520) -->
@@ -584,13 +582,13 @@
               <use href="#vineLeafLeft" x="545" y="1010" transform="rotate(-15 545 1010)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
-              <use href="#vineLeafRight" x="640" y="1035" transform="rotate(20 640 1035)" />
+              <use href="#milestoneStemPoint" x="640" y="1035" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
               <use href="#vineSproutCluster" x="735" y="1075" transform="rotate(35 735 1075)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
-              <use href="#vineLeafLeft" x="820" y="1140" transform="rotate(-50 820 1140)" />
+              <use href="#milestoneStemPoint" x="820" y="1140" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
               <use href="#vineLeafRight" x="875" y="1200" transform="rotate(70 875 1200)" />
@@ -602,19 +600,19 @@
               <use href="#vineLeafLeft" x="880" y="1320" transform="rotate(-65 880 1320)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
-              <use href="#vineSproutCluster" x="840" y="1380" transform="rotate(45 840 1380)" />
+              <use href="#milestoneStemPoint" x="840" y="1380" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
               <use href="#vineLeafRight" x="770" y="1430" transform="rotate(30 770 1430)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
-              <use href="#vineLeafLeft" x="680" y="1465" transform="rotate(-20 680 1465)" />
+              <use href="#milestoneStemPoint" x="680" y="1465" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
               <use href="#vineSproutCluster" x="590" y="1495" transform="rotate(15 590 1495)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="4">
-              <use href="#vineLeafRight" x="500" y="1520" transform="rotate(10 500 1520)" />
+              <use href="#milestoneStemPoint" x="500" y="1520" />
             </g>
 
             <!-- STAGE 5 AREA (Lower Left bend: x: 490->100->540, y: 1520->1800->2070) -->
@@ -622,13 +620,13 @@
               <use href="#vineLeafLeft" x="410" y="1545" transform="rotate(-15 410 1545)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
-              <use href="#vineLeafRight" x="320" y="1580" transform="rotate(25 320 1580)" />
+              <use href="#milestoneStemPoint" x="320" y="1580" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
               <use href="#vineSproutCluster" x="230" y="1630" transform="rotate(-35 230 1630)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
-              <use href="#vineLeafLeft" x="155" y="1700" transform="rotate(-55 155 1700)" />
+              <use href="#milestoneStemPoint" x="155" y="1700" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
               <use href="#milestoneStemPoint" x="100" y="1800" />
@@ -637,19 +635,19 @@
               <use href="#vineLeafRight" x="110" y="1870" transform="rotate(65 110 1870)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
-              <use href="#vineSproutCluster" x="150" y="1935" transform="rotate(-40 150 1935)" />
+              <use href="#milestoneStemPoint" x="150" y="1935" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
               <use href="#vineLeafLeft" x="220" y="1985" transform="rotate(-25 220 1985)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
-              <use href="#vineLeafRight" x="310" y="2025" transform="rotate(20 310 2025)" />
+              <use href="#milestoneStemPoint" x="310" y="2025" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
               <use href="#vineSproutCluster" x="415" y="2050" transform="rotate(-15 415 2050)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="5">
-              <use href="#vineLeafLeft" x="520" y="2070" transform="rotate(10 520 2070)" />
+              <use href="#milestoneStemPoint" x="520" y="2070" />
             </g>
 
             <!-- STAGE 6 & 7 AREA (Lower Right sweep: x: 540->880, y: 2070->2380) -->
@@ -657,7 +655,7 @@
               <use href="#vineLeafRight" x="615" y="2090" transform="rotate(15 615 2090)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="6">
-              <use href="#vineLeafLeft" x="710" y="2120" transform="rotate(-25 710 2120)" />
+              <use href="#milestoneStemPoint" x="710" y="2120" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="6">
               <use href="#vineSproutCluster" x="800" y="2160" transform="rotate(40 800 2160)" />
@@ -669,13 +667,13 @@
               <use href="#vineLeafRight" x="875" y="2250" transform="rotate(60 875 2250)" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="7">
-              <use href="#vineSproutCluster" x="880" y="2300" transform="rotate(10 880 2300)" />
+              <use href="#milestoneStemPoint" x="880" y="2300" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="7">
               <use href="#milestoneStemPoint" x="880" y="2350" />
             </g>
             <g class="vine-leaf-sprout" data-sprout="7">
-              <use href="#vineSproutCluster" x="880" y="2375" />
+              <use href="#milestoneStemPoint" x="880" y="2375" />
             </g>
           </svg>
 

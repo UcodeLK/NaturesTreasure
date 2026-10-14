@@ -562,10 +562,39 @@ function initJourneyRoadmap() {
     });
   }
 
+  function updateDollarAspectCorrection() {
+    const svg = roadmapSection.querySelector('.roadmap-svg-path');
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    // In SVG with preserveAspectRatio="none", sx = rect.width / 1000, sy = rect.height / 2400.
+    // Counteract vertical stretching so the dollar sign is always in 1:1 true proportions:
+    const scaleX = rect.width / 1000;
+    const scaleY = rect.height / 2400;
+    const correctionY = scaleX / scaleY;
+
+    const dollarEl = document.getElementById('roiDollarBill');
+    if (dollarEl) {
+      dollarEl.setAttribute('transform', `scale(1, ${correctionY.toFixed(4)})`);
+    }
+    const dollarElAg = document.getElementById('roiDollarBillAg');
+    if (dollarElAg) {
+      dollarElAg.setAttribute('transform', `scale(1, ${correctionY.toFixed(4)})`);
+    }
+  }
+
   window.addEventListener('scroll', updateVineAndLeavesOnScroll, { passive: true });
   updateVineAndLeavesOnScroll();
-  window.addEventListener('resize', updateVineAndLeavesOnScroll, { passive: true });
-  window.addEventListener('orientationchange', updateVineAndLeavesOnScroll, { passive: true });
+  updateDollarAspectCorrection();
+  window.addEventListener('resize', () => {
+    updateVineAndLeavesOnScroll();
+    updateDollarAspectCorrection();
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => {
+    updateVineAndLeavesOnScroll();
+    updateDollarAspectCorrection();
+  }, { passive: true });
 
   // Scroll reveal observer for content cards
   const stages = roadmapSection.querySelectorAll('.editorial-stage');
