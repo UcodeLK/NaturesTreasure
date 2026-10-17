@@ -2252,38 +2252,159 @@ textarea.form-control {
   filter: drop-shadow(0 4px 12px rgba(45, 64, 44, 0.16));
 }
 
-#roadmapSvgLine {
+#roadmapSvgLine,
+#roadmapSvgLineAg {
   stroke-dasharray: 4500;
   stroke-dashoffset: 4500;
   transition: stroke-dashoffset 0.08s linear;
+  filter: drop-shadow(0 2px 8px rgba(212, 163, 89, 0.35)) drop-shadow(0 1px 3px rgba(45, 64, 44, 0.25));
 }
 
-/* Botanical Leaf Sprout Micro-animations */
-.vine-leaf-sprout {
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: center;
-  transform-box: fill-box;
-  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* ==========================================================================
+   ATMOSPHERIC FALLING SKY - FLOATING LEAVES & GOLDEN DOLLAR SIGNS
+   ========================================================================== */
+.falling-sky-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  overflow: hidden;
+  z-index: 2; /* Floats smoothly over the follow-through line and under content modals */
 }
 
-.vine-leaf-sprout.sprouted {
-  opacity: 1;
-  transform: scale(1);
+.sky-fall-item {
+  position: absolute;
+  top: -80px;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, top, opacity;
+  animation-name: fallFromSky;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-@keyframes subtleLeafBreeze {
-  0%, 100% {
-    transform: rotate(0deg);
+.sky-fall-item.leaf-item {
+  filter: drop-shadow(0 4px 10px rgba(45, 64, 44, 0.22));
+}
+
+.sky-fall-item.dollar-item {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: #D4A359;
+  background: linear-gradient(135deg, #FFF6D6 0%, #E6C07B 35%, #C59345 70%, #875918 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(197, 147, 69, 0.45)) drop-shadow(0 1px 2px rgba(45, 64, 44, 0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Organic 3D Swaying & Tumbling animations while falling */
+.sky-fall-inner {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.sky-fall-inner.sway-variant-1 {
+  animation: leafSwayVariant1 4.8s ease-in-out infinite alternate;
+}
+
+.sky-fall-inner.sway-variant-2 {
+  animation: leafSwayVariant2 5.8s ease-in-out infinite alternate;
+}
+
+.sky-fall-inner.sway-variant-3 {
+  animation: leafSwayVariant3 6.6s ease-in-out infinite alternate;
+}
+
+.sky-fall-inner.sway-variant-4 {
+  animation: leafSwayVariant4 5.2s ease-in-out infinite alternate;
+}
+
+.sky-fall-inner.sway-variant-5 {
+  animation: leafSwayVariant5 7.2s ease-in-out infinite alternate;
+}
+
+@keyframes fallFromSky {
+  0% {
+    top: -90px;
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 101%;
+    opacity: 0;
+  }
+}
+
+@keyframes leafSwayVariant1 {
+  0% {
+    transform: translateX(-28px) rotate(-26deg) rotateY(0deg);
   }
   50% {
-    transform: rotate(4deg) translateY(-1px);
+    transform: translateX(20px) rotate(16deg) rotateY(180deg);
+  }
+  100% {
+    transform: translateX(-20px) rotate(-14deg) rotateY(360deg);
   }
 }
 
-.vine-leaf-sprout.sprouted use {
-  animation: subtleLeafBreeze 7s ease-in-out infinite alternate;
+@keyframes leafSwayVariant2 {
+  0% {
+    transform: translateX(24px) rotate(28deg) rotateX(0deg);
+  }
+  50% {
+    transform: translateX(-26px) rotate(-18deg) rotateX(170deg);
+  }
+  100% {
+    transform: translateX(18px) rotate(20deg) rotateX(340deg);
+  }
+}
+
+@keyframes leafSwayVariant3 {
+  0% {
+    transform: translateX(-18px) rotate(-16deg) scale(0.9);
+  }
+  50% {
+    transform: translateX(30px) rotate(24deg) scale(1.08);
+  }
+  100% {
+    transform: translateX(-10px) rotate(-10deg) scale(0.95);
+  }
+}
+
+@keyframes leafSwayVariant4 {
+  0% {
+    transform: translateX(16px) rotate(-20deg) rotateZ(5deg);
+  }
+  50% {
+    transform: translateX(-32px) rotate(25deg) rotateZ(-8deg);
+  }
+  100% {
+    transform: translateX(22px) rotate(-12deg) rotateZ(4deg);
+  }
+}
+
+@keyframes leafSwayVariant5 {
+  0% {
+    transform: translateX(-30px) rotate(15deg) rotateY(30deg);
+  }
+  50% {
+    transform: translateX(28px) rotate(-22deg) rotateY(210deg);
+  }
+  100% {
+    transform: translateX(-15px) rotate(10deg) rotateY(360deg);
+  }
 }
 
 /* --- STAGES (ORGANICALLY CONNECTED MILESTONES) --- */

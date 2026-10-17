@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSiteAnimations();
   initStatCounters();
   initJourneyRoadmap();
+  initFallingSkyAtmosphere();
 });
 
 /* Site-wide reveal animations using IntersectionObserver
@@ -495,106 +496,36 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   JOURNEY OF AGARWOOD - VINE HEAD SYNCHRONIZED LEAF GROWTH
+   JOURNEY OF AGARWOOD - EDITORIAL FOLLOW-THROUGH LINE
    ========================================================================== */
 function initJourneyRoadmap() {
   const roadmapSection = document.getElementById('journeyRoadmapSection');
-  const path = document.getElementById('roadmapSvgLine');
-  if (!roadmapSection || !path) return;
+  if (!roadmapSection) return;
+  const path = document.getElementById('roadmapSvgLine') || document.getElementById('roadmapSvgLineAg');
+  if (!path) return;
 
-  const leafSprouts = roadmapSection.querySelectorAll('.vine-leaf-sprout');
   const pathLength = path.getTotalLength();
   path.style.strokeDasharray = pathLength;
   path.style.strokeDashoffset = pathLength;
 
-  // Measure and cache the exact distance along the vine path for every leaf sprout
-  const sproutDistances = [];
-  const sampleSteps = 200;
-  const sampledPoints = [];
-  for (let i = 0; i <= sampleSteps; i++) {
-    const len = (i / sampleSteps) * pathLength;
-    const pt = path.getPointAtLength(len);
-    sampledPoints.push({ len, x: pt.x, y: pt.y });
-  }
-
-  leafSprouts.forEach((sprout) => {
-    const useEl = sprout.querySelector('use');
-    if (!useEl) return;
-    const lx = parseFloat(useEl.getAttribute('x') || 0);
-    const ly = parseFloat(useEl.getAttribute('y') || 0);
-
-    // Find the closest point on the SVG path for this leaf
-    let minD = Infinity;
-    let closestLen = 0;
-    for (let j = 0; j < sampledPoints.length; j++) {
-      const sp = sampledPoints[j];
-      const dx = sp.x - lx;
-      const dy = sp.y - ly;
-      const d = dx * dx + dy * dy;
-      if (d < minD) {
-        minD = d;
-        closestLen = sp.len;
-      }
-    }
-    sproutDistances.push({ element: sprout, targetLength: closestLen });
-  });
-
-  function updateVineAndLeavesOnScroll() {
+  function updateFollowThroughLineOnScroll() {
     const rect = roadmapSection.getBoundingClientRect();
     const windowHeight = window.innerHeight;
-
     const totalHeight = rect.height;
-    // Map scroll so vine starts drawing near top of section and finishes at bottom
+
+    // Map scroll so the follow-through line begins drawing near top of section and completes at bottom
     const currentScroll = windowHeight * 0.75 - rect.top;
     let progress = currentScroll / totalHeight;
     progress = Math.max(0, Math.min(1, progress));
 
     const currentDrawnLength = pathLength * progress;
     path.style.strokeDashoffset = pathLength - currentDrawnLength;
-
-    // Reveal leaves ONLY when the vine line reaches them, hide them if scrolled back up
-    sproutDistances.forEach((item) => {
-      if (currentDrawnLength >= item.targetLength - 10) {
-        item.element.classList.add('sprouted');
-      } else {
-        item.element.classList.remove('sprouted');
-      }
-    });
   }
 
-  function updateDollarAspectCorrection() {
-    const svg = roadmapSection.querySelector('.roadmap-svg-path');
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    // In SVG with preserveAspectRatio="none", sx = rect.width / 1000, sy = rect.height / 2400.
-    // Counteract vertical stretching so the dollar sign is always in 1:1 true proportions:
-    const scaleX = rect.width / 1000;
-    const scaleY = rect.height / 2400;
-    const correctionY = scaleX / scaleY;
-
-    const dollarEl = document.getElementById('roiDollarBill');
-    if (dollarEl) {
-      dollarEl.setAttribute('transform', `scale(1, ${correctionY.toFixed(4)})`);
-    }
-    const dollarElAg = document.getElementById('roiDollarBillAg');
-    if (dollarElAg) {
-      dollarElAg.setAttribute('transform', `scale(1, ${correctionY.toFixed(4)})`);
-    }
-  }
-
-  window.addEventListener('scroll', updateVineAndLeavesOnScroll, { passive: true });
-  updateVineAndLeavesOnScroll();
-  updateDollarAspectCorrection();
-  window.addEventListener('resize', () => {
-    updateVineAndLeavesOnScroll();
-    updateDollarAspectCorrection();
-  }, { passive: true });
-  window.addEventListener('orientationchange', () => {
-    updateVineAndLeavesOnScroll();
-    updateDollarAspectCorrection();
-  }, { passive: true });
+  window.addEventListener('scroll', updateFollowThroughLineOnScroll, { passive: true });
+  updateFollowThroughLineOnScroll();
+  window.addEventListener('resize', updateFollowThroughLineOnScroll, { passive: true });
+  window.addEventListener('orientationchange', updateFollowThroughLineOnScroll, { passive: true });
 
   // Scroll reveal observer for content cards
   const stages = roadmapSection.querySelectorAll('.editorial-stage');
@@ -610,6 +541,91 @@ function initJourneyRoadmap() {
   });
 
   stages.forEach(stage => observer.observe(stage));
+}
+
+/* ==========================================================================
+   ATMOSPHERIC FALLING SKY - FLOATING LEAVES & GOLDEN DOLLAR SIGNS
+   ========================================================================== */
+function initFallingSkyAtmosphere() {
+  const containers = document.querySelectorAll('.falling-sky-container');
+  if (!containers.length) return;
+
+  containers.forEach((container) => {
+    if (container.dataset.initialized === 'true') return;
+    container.dataset.initialized = 'true';
+
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 45 : 80;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < particleCount; i++) {
+      const item = document.createElement('div');
+      item.className = 'sky-fall-item';
+
+      const isLeaf = i % 2 === 0;
+      const inner = document.createElement('div');
+      const swayVariant = (i % 5) + 1;
+      inner.className = `sky-fall-inner sway-variant-${swayVariant}`;
+
+      if (isLeaf) {
+        item.classList.add('leaf-item');
+        const leafGradId = `leafGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
+        const veinGradId = `veinGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
+        const leafWidth = 18 + (i % 5) * 5; // 18px to 38px
+        const leafHeight = Math.round(leafWidth * 1.38);
+        inner.innerHTML = `
+          <svg width="${leafWidth}" height="${leafHeight}" viewBox="0 0 32 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${leafGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5E8C53" />
+                <stop offset="45%" stop-color="#3F523E" />
+                <stop offset="100%" stop-color="#243722" />
+              </linearGradient>
+              <linearGradient id="${veinGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A2D786" />
+                <stop offset="100%" stop-color="#5E8B4C" />
+              </linearGradient>
+            </defs>
+            <path d="M 16 3 C 27 12 31 25 26 36 C 22 42 18 42 16 41 C 14 42 10 42 6 36 C 1 25 5 12 16 3 Z" 
+                  fill="url(#${leafGradId})" stroke="#1E2E1D" stroke-width="0.75" />
+            <path d="M 16 4 Q 16 23 16 41" stroke="url(#${veinGradId})" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M 16 13 Q 22 10 25 14" stroke="url(#${veinGradId})" stroke-width="0.65" stroke-linecap="round" />
+            <path d="M 16 15 Q 10 12 7 16" stroke="url(#${veinGradId})" stroke-width="0.65" stroke-linecap="round" />
+            <path d="M 16 22 Q 23 20 25 25" stroke="url(#${veinGradId})" stroke-width="0.65" stroke-linecap="round" />
+            <path d="M 16 24 Q 9 22 7 27" stroke="url(#${veinGradId})" stroke-width="0.65" stroke-linecap="round" />
+          </svg>
+        `;
+      } else {
+        item.classList.add('dollar-item');
+        const dollarSize = 18 + (i % 6) * 4; // 18px to 38px
+        inner.innerHTML = `<span style="font-size: ${dollarSize}px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;">$</span>`;
+      }
+
+      item.appendChild(inner);
+
+      // Distribute evenly across width with horizontal jitter
+      const baseCol = (i / particleCount) * 94 + 2;
+      const jitter = (Math.random() * 8 - 4);
+      const leftPos = Math.max(1.5, Math.min(97, baseCol + jitter)).toFixed(2);
+
+      // Fall duration between 8s and 18s
+      const duration = (8 + (i % 7) * 1.5 + Math.random() * 2).toFixed(2);
+      // Negative delays distribute particles naturally from the sky instantly on load
+      const delay = (-1 * (Math.random() * 25)).toFixed(2);
+      const scale = (0.7 + (i % 6) * 0.1).toFixed(2);
+      const opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+
+      item.style.left = `${leftPos}%`;
+      item.style.animationDuration = `${duration}s`;
+      item.style.animationDelay = `${delay}s`;
+      item.style.opacity = opacity;
+      item.style.transform = `scale(${scale})`;
+
+      fragment.appendChild(item);
+    }
+
+    container.appendChild(fragment);
+  });
 }
 
 

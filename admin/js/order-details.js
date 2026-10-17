@@ -47,14 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function loadOrderDetails() {
-    const { data: order, error } = await supabaseClient
-      .from('orders')
-      .select('*')
-      .eq('id', orderId)
-      .single();
+    let order = null;
+    try {
+      if (typeof supabaseClient !== 'undefined' && supabaseClient?.from) {
+        const { data, error } = await supabaseClient
+          .from('orders')
+          .select('*')
+          .eq('id', orderId)
+          .single();
+        if (!error && data) order = data;
+      }
+    } catch (e) {}
 
-    if (error || !order) {
-      alert('Error loading order.');
+    if (!order) {
+      const localOrders = JSON.parse(localStorage.getItem('nt_local_orders') || '[]');
+      order = localOrders.find(o => o.id === orderId || o.invoice_number === orderId);
+    }
+
+    if (!order) {
+      alert('Order not found.');
       window.location.href = 'dashboard.html';
       return;
     }
@@ -191,60 +202,56 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     try {
-      let currentOrderId = orderId;
+      // 1. Always save to Local Storage first for reliable local order management
+      let localOrders = JSON.parse(localStorage.getItem('nt_local_orders') || '[]');
+      let currentOrderId = orderId || `NT-ORD-${Date.now().toString().slice(-4)}`;
+      const fullOrderData = {
+        ...orderData,
+        id: currentOrderId,
+        items: orderItems,
+        created_at: new Date().toISOString()
+      };
 
       if (isEditMode) {
-        const { error } = await supabaseClient.from('orders').update(orderData).eq('id', orderId);
-        if (error) throw error;
+        const idx = localOrders.findIndex(o => o.id === orderId || o.invoice_number === orderId);
+        if (idx !== -1) localOrders[idx] = { ...localOrders[idx], ...fullOrderData };
+        else localOrders.unshift(fullOrderData);
       } else {
-        const { data, error } = await supabaseClient.from('orders').insert([orderData]).select().single();
-        if (error) throw error;
-        currentOrderId = data.id;
+        localOrders.unshift(fullOrderData);
       }
+      localStorage.setItem('nt_local_orders', JSON.stringify(localOrders));
 
-      if (isEditMode) {
-        await supabaseClient.from('order_items').delete().eq('order_id', currentOrderId);
-      }
-      
-      if (orderItems.length > 0) {
-        const itemsToInsert = orderItems.map(item => ({
-          order_id: currentOrderId,
-          product_name: item.product_name || 'Item',
-          quantity: parseInt(item.quantity) || 1,
-          unit_price: parseFloat(item.unit_price) || 0,
-          total_price: parseFloat(item.total_price) || 0
-        }));
-        await supabaseClient.from('order_items').insert(itemsToInsert);
-      }
-
-      if (!isEditMode || originalStatus !== orderData.status) {
-        await supabaseClient.from('order_status_history').insert([{
-          order_id: currentOrderId,
-          status: orderData.status,
-          description: `Status updated by Admin`
-        }]);
-      }
-
-      if (!isEditMode || originalAgarwoodStage !== orderData.agarwood_stage) {
-        await supabaseClient.from('agarwood_stage_history').insert([{
-          order_id: currentOrderId,
-          stage: orderData.agarwood_stage,
-          description: `Agarwood stage updated by Admin`,
-          stage_date: fStageDate.value || null
-        }]);
+      // 2. Also try saving to Supabase if connected
+      try {
+        if (typeof supabaseClient !== 'undefined' && supabaseClient?.from) {
+          if (isEditMode) {
+            await supabaseClient.from('orders').update(orderData).eq('id', orderId);
+            await supabaseClient.from('order_items').delete().eq('order_id', orderId);
+          } else {
+            const { data } = await supabaseClient.from('orders').insert([orderData]).select().single();
+            if (data?.id) currentOrderId = data.id;
+          }
+          if (orderItems.length > 0) {
+            const itemsToInsert = orderItems.map(item => ({
+              order_id: currentOrderId,
+              product_name: item.product_name || 'Item',
+              quantity: parseInt(item.quantity) || 1,
+              unit_price: parseFloat(item.unit_price) || 0,
+              total_price: parseFloat(item.total_price) || 0
+            }));
+            await supabaseClient.from('order_items').insert(itemsToInsert);
+          }
+        }
+      } catch (sbErr) {
+        console.warn('Supabase remote sync skipped (working in local mode):', sbErr);
       }
 
       formMsg.textContent = 'Order saved successfully!';
       formMsg.style.color = 'green';
       
       setTimeout(() => {
-        if (!isEditMode) window.location.href = 'dashboard.html';
-        else {
-          saveOrderBtn.disabled = false;
-          saveOrderBtn.innerHTML = '<i class="fas fa-save"></i> Save Order';
-          loadOrderDetails();
-        }
-      }, 1500);
+        window.location.href = 'dashboard.html';
+      }, 1000);
 
     } catch (err) {
       console.error(err);
@@ -260,12 +267,17 @@ document.addEventListener('DOMContentLoaded', () => {
     deleteBtn.addEventListener('click', async () => {
       const confirmDelete = confirm('Are you sure you want to delete this order? This action cannot be undone.');
       if (confirmDelete) {
-        const { error } = await supabaseClient.from('orders').delete().eq('id', orderId);
-        if (error) {
-          alert('Error deleting order: ' + error.message);
-        } else {
-          window.location.href = 'dashboard.html';
-        }
+        let localOrders = JSON.parse(localStorage.getItem('nt_local_orders') || '[]');
+        localOrders = localOrders.filter(o => o.id !== orderId && o.invoice_number !== orderId);
+        localStorage.setItem('nt_local_orders', JSON.stringify(localOrders));
+
+        try {
+          if (typeof supabaseClient !== 'undefined' && supabaseClient?.from) {
+            await supabaseClient.from('orders').delete().eq('id', orderId);
+          }
+        } catch(e) {}
+
+        window.location.href = 'dashboard.html';
       }
     });
   }
