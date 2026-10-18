@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Natures Treasure - Interactive Script & Logic
    Pure By Nature | Agarwood Management & Artisanal Pure Oud Oil
    ========================================================================== */
@@ -555,16 +555,24 @@ function initFallingSkyAtmosphere() {
     container.dataset.initialized = 'true';
 
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 45 : 80;
+    const particleCount = isMobile ? 48 : 84;
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < particleCount; i++) {
       const item = document.createElement('div');
       item.className = 'sky-fall-item';
 
-      const isLeaf = i % 2 === 0;
+      // 3 Atmospheric particle types: Botanical Leaf, Golden Dollar Sign ($), Luxury Banknote Bill
+      const typeMode = i % 3;
+      const isLeaf = typeMode === 0;
+      const isDollarSign = typeMode === 1;
+      const isDollarBill = typeMode === 2;
+
       const inner = document.createElement('div');
-      const swayVariant = (i % 5) + 1;
+      let swayVariant = (i % 5) + 1;
+      if (isDollarBill) {
+        swayVariant = (i % 2 === 0) ? 6 : 7;
+      }
       inner.className = `sky-fall-inner sway-variant-${swayVariant}`;
 
       if (isLeaf) {
@@ -595,10 +603,44 @@ function initFallingSkyAtmosphere() {
             <path d="M 16 24 Q 9 22 7 27" stroke="url(#${veinGradId})" stroke-width="0.65" stroke-linecap="round" />
           </svg>
         `;
-      } else {
+      } else if (isDollarSign) {
         item.classList.add('dollar-item');
         const dollarSize = 18 + (i % 6) * 4; // 18px to 38px
         inner.innerHTML = `<span style="font-size: ${dollarSize}px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;">$</span>`;
+      } else {
+        // Luxury Golden Dollar Banknote Bill
+        item.classList.add('bill-item');
+        const billGradId = `billGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
+        const billBorderGradId = `billBrdGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
+        const billWidth = 36 + (i % 5) * 4; // 36px to 52px
+        const billHeight = Math.round(billWidth * 0.55); // 20px to 29px
+        inner.innerHTML = `
+          <svg width="${billWidth}" height="${billHeight}" viewBox="0 0 56 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${billGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1B3120" />
+                <stop offset="50%" stop-color="#28462B" />
+                <stop offset="100%" stop-color="#152618" />
+              </linearGradient>
+              <linearGradient id="${billBorderGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3D1" />
+                <stop offset="40%" stop-color="#E5C07B" />
+                <stop offset="80%" stop-color="#C69446" />
+                <stop offset="100%" stop-color="#7A5214" />
+              </linearGradient>
+            </defs>
+            <rect x="0.75" y="0.75" width="54.5" height="29.5" rx="2.5" fill="url(#${billGradId})" stroke="url(#${billBorderGradId})" stroke-width="1.2" />
+            <rect x="2.8" y="2.8" width="50.4" height="25.4" rx="1.5" fill="none" stroke="url(#${billBorderGradId})" stroke-width="0.65" stroke-dasharray="2 1" opacity="0.85" />
+            <text x="5" y="8" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700">$</text>
+            <text x="51" y="8" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700" text-anchor="end">$</text>
+            <text x="5" y="26.5" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700">$</text>
+            <text x="51" y="26.5" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700" text-anchor="end">$</text>
+            <ellipse cx="28" cy="15.5" rx="9" ry="8" fill="#142417" stroke="url(#${billBorderGradId})" stroke-width="0.9" />
+            <text x="28" y="19" fill="url(#${billBorderGradId})" font-size="10.5" font-family="'Playfair Display', Georgia, serif" font-weight="800" text-anchor="middle">$</text>
+            <line x1="8" y1="15.5" x2="16.5" y2="15.5" stroke="#C69446" stroke-width="0.5" opacity="0.6" />
+            <line x1="39.5" y1="15.5" x2="48" y2="15.5" stroke="#C69446" stroke-width="0.5" opacity="0.6" />
+          </svg>
+        `;
       }
 
       item.appendChild(inner);
@@ -608,12 +650,12 @@ function initFallingSkyAtmosphere() {
       const jitter = (Math.random() * 8 - 4);
       const leftPos = Math.max(1.5, Math.min(97, baseCol + jitter)).toFixed(2);
 
-      // Fall duration between 8s and 18s
-      const duration = (8 + (i % 7) * 1.5 + Math.random() * 2).toFixed(2);
-      // Negative delays distribute particles naturally from the sky instantly on load
-      const delay = (-1 * (Math.random() * 25)).toFixed(2);
+      // SUBSTANTIALLY DECREASED SPEED: Gentle, serene fall duration between 22s and 42s (over 2.5x slower)
+      const duration = (22 + (i % 8) * 2.2 + Math.random() * 4).toFixed(2);
+      // Negative delays distribute particles naturally from the sky across the whole height on initial load
+      const delay = (-1 * (Math.random() * 45)).toFixed(2);
       const scale = (0.7 + (i % 6) * 0.1).toFixed(2);
-      const opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+      const opacity = (0.58 + Math.random() * 0.38).toFixed(2);
 
       item.style.left = `${leftPos}%`;
       item.style.animationDuration = `${duration}s`;
