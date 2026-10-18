@@ -608,37 +608,65 @@ function initFallingSkyAtmosphere() {
         const dollarSize = 18 + (i % 6) * 4; // 18px to 38px
         inner.innerHTML = `<span style="font-size: ${dollarSize}px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;">$</span>`;
       } else {
-        // Luxury Golden Dollar Banknote Bill
+        // Realistic Authentic US 100 Dollar Bill Banknote
         item.classList.add('bill-item');
-        const billGradId = `billGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
-        const billBorderGradId = `billBrdGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
-        const billWidth = 36 + (i % 5) * 4; // 36px to 52px
-        const billHeight = Math.round(billWidth * 0.55); // 20px to 29px
+        const billWidth = 48 + (i % 5) * 5; // 48px to 68px
+        const billHeight = Math.round(billWidth * 0.43); // 21px to 29px (authentic 2.33:1 US bill ratio)
         inner.innerHTML = `
-          <svg width="${billWidth}" height="${billHeight}" viewBox="0 0 56 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="${billWidth}" height="${billHeight}" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="${billGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#1B3120" />
-                <stop offset="50%" stop-color="#28462B" />
-                <stop offset="100%" stop-color="#152618" />
-              </linearGradient>
-              <linearGradient id="${billBorderGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFF3D1" />
-                <stop offset="40%" stop-color="#E5C07B" />
-                <stop offset="80%" stop-color="#C69446" />
-                <stop offset="100%" stop-color="#7A5214" />
+              <linearGradient id="usBillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EFF5ED" />
+                <stop offset="50%" stop-color="#E2EBE0" />
+                <stop offset="100%" stop-color="#D9E4D7" />
               </linearGradient>
             </defs>
-            <rect x="0.75" y="0.75" width="54.5" height="29.5" rx="2.5" fill="url(#${billGradId})" stroke="url(#${billBorderGradId})" stroke-width="1.2" />
-            <rect x="2.8" y="2.8" width="50.4" height="25.4" rx="1.5" fill="none" stroke="url(#${billBorderGradId})" stroke-width="0.65" stroke-dasharray="2 1" opacity="0.85" />
-            <text x="5" y="8" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700">$</text>
-            <text x="51" y="8" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700" text-anchor="end">$</text>
-            <text x="5" y="26.5" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700">$</text>
-            <text x="51" y="26.5" fill="#E5C07B" font-size="4" font-family="'Playfair Display', Georgia, serif" font-weight="700" text-anchor="end">$</text>
-            <ellipse cx="28" cy="15.5" rx="9" ry="8" fill="#142417" stroke="url(#${billBorderGradId})" stroke-width="0.9" />
-            <text x="28" y="19" fill="url(#${billBorderGradId})" font-size="10.5" font-family="'Playfair Display', Georgia, serif" font-weight="800" text-anchor="middle">$</text>
-            <line x1="8" y1="15.5" x2="16.5" y2="15.5" stroke="#C69446" stroke-width="0.5" opacity="0.6" />
-            <line x1="39.5" y1="15.5" x2="48" y2="15.5" stroke="#C69446" stroke-width="0.5" opacity="0.6" />
+            <!-- Banknote Parchment Base -->
+            <rect x="1" y="1" width="138" height="58" rx="2.5" fill="url(#usBillGrad)" stroke="#1B3822" stroke-width="1.4" />
+            <!-- Ornate Banknote Guilloche Borders -->
+            <rect x="3.5" y="3.5" width="133" height="53" rx="1.5" fill="none" stroke="#264A2F" stroke-width="0.9" />
+            <rect x="5.5" y="5.5" width="129" height="49" rx="1" fill="none" stroke="#3D6847" stroke-width="0.5" stroke-dasharray="2 1" />
+            
+            <!-- Corner Denominations: 100 -->
+            <rect x="6.5" y="6.5" width="14" height="10" rx="1" fill="#D3E2D1" stroke="#264A2F" stroke-width="0.4" />
+            <text x="13.5" y="14" fill="#152B1B" font-size="7.5" font-family="'Times New Roman', serif" font-weight="900" text-anchor="middle">100</text>
+            
+            <rect x="119.5" y="6.5" width="14" height="10" rx="1" fill="#D3E2D1" stroke="#264A2F" stroke-width="0.4" />
+            <text x="126.5" y="14" fill="#152B1B" font-size="7.5" font-family="'Times New Roman', serif" font-weight="900" text-anchor="middle">100</text>
+            
+            <rect x="6.5" y="43.5" width="14" height="10" rx="1" fill="#D3E2D1" stroke="#264A2F" stroke-width="0.4" />
+            <text x="13.5" y="51" fill="#152B1B" font-size="7.5" font-family="'Times New Roman', serif" font-weight="900" text-anchor="middle">100</text>
+            
+            <rect x="119.5" y="43.5" width="14" height="10" rx="1" fill="#D3E2D1" stroke="#264A2F" stroke-width="0.4" />
+            <text x="126.5" y="51" fill="#152B1B" font-size="7.5" font-family="'Times New Roman', serif" font-weight="900" text-anchor="middle">100</text>
+            
+            <!-- Top Inscriptions: FEDERAL RESERVE NOTE & UNITED STATES OF AMERICA -->
+            <text x="70" y="9.5" fill="#1F3C25" font-size="3.2" font-family="'Times New Roman', serif" font-weight="700" letter-spacing="1.2" text-anchor="middle">FEDERAL RESERVE NOTE</text>
+            <text x="70" y="15" fill="#102415" font-size="4.8" font-family="'Times New Roman', serif" font-weight="900" letter-spacing="0.8" text-anchor="middle">THE UNITED STATES OF AMERICA</text>
+            
+            <!-- Left: Federal Reserve Bank Circular Crest Seal -->
+            <circle cx="28" cy="30" r="9" fill="#1E3823" opacity="0.88" />
+            <circle cx="28" cy="30" r="7.5" fill="none" stroke="#EDF4EC" stroke-width="0.6" stroke-dasharray="1 0.8" />
+            <text x="28" y="32.5" fill="#EDF4EC" font-size="6.5" font-family="'Times New Roman', serif" font-weight="900" text-anchor="middle">B</text>
+            
+            <!-- Right: US Treasury Green Circular Crest Seal -->
+            <circle cx="112" cy="30" r="9" fill="#195E2B" opacity="0.9" />
+            <circle cx="112" cy="30" r="7.5" fill="none" stroke="#EDF4EC" stroke-width="0.6" stroke-dasharray="1 0.8" />
+            <path d="M 108 30 L 116 30 M 112 26 L 112 34" stroke="#EDF4EC" stroke-width="0.8" />
+            
+            <!-- Green US Currency Serial Numbers -->
+            <text x="40" y="21" fill="#17632F" font-size="3.2" font-family="monospace" font-weight="700">KB 74218905 B</text>
+            <text x="82" y="42" fill="#17632F" font-size="3.2" font-family="monospace" font-weight="700">KB 74218905 B</text>
+            
+            <!-- Center Oval Portrait: US President Franklin / Treasury Medallion -->
+            <ellipse cx="70" cy="31" rx="16.5" ry="17.5" fill="#DFE8DE" stroke="#1D3A24" stroke-width="1.2" />
+            <ellipse cx="70" cy="31" rx="14.5" ry="15.5" fill="none" stroke="#2B5233" stroke-width="0.5" stroke-dasharray="1.5 0.8" />
+            <!-- Detailed Engraved Silhouette Bust -->
+            <path d="M 64 39 C 63 34 66 31 68 28 C 67 27 66 25 66 23 C 66 19.5 68.5 17 72 17 C 75.5 17 77.5 19.5 77 23 C 76.5 25.5 75 27 75 28.5 C 77.5 31.5 80 34.5 79 39 Z" fill="#1A3320" />
+            
+            <!-- Bottom Inscription: ONE HUNDRED DOLLARS -->
+            <rect x="36" y="47.5" width="68" height="6.5" rx="1" fill="#1A3521" />
+            <text x="70" y="52.2" fill="#EFF5ED" font-size="4.2" font-family="'Times New Roman', serif" font-weight="900" letter-spacing="1" text-anchor="middle">ONE HUNDRED DOLLARS</text>
           </svg>
         `;
       }
