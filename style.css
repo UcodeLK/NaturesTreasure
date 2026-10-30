@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Natures Treasure - Luxury Brand Styling System
    Pure By Nature | Agarwood Management & Artisanal Pure Oud Oil
    ========================================================================== */
@@ -1733,9 +1733,12 @@ textarea.form-control {
   }
 
   .hero {
-    padding-top: 90px;
+    padding-top: 120px !important;
     padding-bottom: 50px;
-    min-height: auto;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 
   .hero-card-preview {
@@ -2252,200 +2255,38 @@ textarea.form-control {
   filter: drop-shadow(0 4px 12px rgba(45, 64, 44, 0.16));
 }
 
-#roadmapSvgLine,
-#roadmapSvgLineAg {
+#roadmapSvgLine {
   stroke-dasharray: 4500;
   stroke-dashoffset: 4500;
   transition: stroke-dashoffset 0.08s linear;
-  filter: drop-shadow(0 2px 8px rgba(212, 163, 89, 0.35)) drop-shadow(0 1px 3px rgba(45, 64, 44, 0.25));
 }
 
-/* ==========================================================================
-   ATMOSPHERIC FALLING SKY - FLOATING LEAVES & GOLDEN DOLLAR SIGNS
-   ========================================================================== */
-.falling-sky-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* Botanical Leaf Sprout Micro-animations */
+.vine-leaf-sprout {
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
-  overflow: hidden;
-  z-index: 2; /* Floats smoothly over the follow-through line and under content modals */
 }
 
-.sky-fall-item {
-  position: absolute;
-  top: -80px;
-  pointer-events: none;
-  user-select: none;
-  will-change: transform, top, opacity;
-  animation-name: fallFromSky;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+.vine-leaf-sprout.sprouted {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.sky-fall-item.leaf-item {
-  filter: drop-shadow(0 4px 10px rgba(45, 64, 44, 0.22));
-}
-
-.sky-fall-item.dollar-item {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-weight: 700;
-  color: #D4A359;
-  background: linear-gradient(135deg, #FFF6D6 0%, #E6C07B 35%, #C59345 70%, #875918 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 6px rgba(197, 147, 69, 0.45)) drop-shadow(0 1px 2px rgba(45, 64, 44, 0.3));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-/* Organic 3D Swaying & Tumbling animations while falling */
-.sky-fall-inner {
-  display: inline-block;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-.sky-fall-item.bill-item {
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42)) drop-shadow(0 1px 3px rgba(197, 147, 69, 0.35));
-}
-
-.sky-fall-inner.sway-variant-1 {
-  animation: leafSwayVariant1 8.5s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-2 {
-  animation: leafSwayVariant2 10.5s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-3 {
-  animation: leafSwayVariant3 11.8s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-4 {
-  animation: leafSwayVariant4 9.6s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-5 {
-  animation: leafSwayVariant5 12.8s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-6 {
-  animation: billTumbleVariant1 11.5s ease-in-out infinite alternate;
-}
-
-.sky-fall-inner.sway-variant-7 {
-  animation: billTumbleVariant2 13.5s ease-in-out infinite alternate;
-}
-
-@keyframes billTumbleVariant1 {
-  0% {
-    transform: translateX(-32px) rotate(18deg) rotateX(0deg) rotateY(0deg);
-  }
-  35% {
-    transform: translateX(12px) rotate(-14deg) rotateX(55deg) rotateY(45deg);
-  }
-  70% {
-    transform: translateX(32px) rotate(16deg) rotateX(120deg) rotateY(180deg);
-  }
-  100% {
-    transform: translateX(-18px) rotate(-10deg) rotateX(180deg) rotateY(360deg);
-  }
-}
-
-@keyframes billTumbleVariant2 {
-  0% {
-    transform: translateX(28px) rotate(-22deg) rotateY(0deg) rotateX(10deg);
-  }
-  40% {
-    transform: translateX(-24px) rotate(16deg) rotateY(160deg) rotateX(-35deg);
-  }
-  75% {
-    transform: translateX(18px) rotate(-18deg) rotateY(280deg) rotateX(40deg);
-  }
-  100% {
-    transform: translateX(-20px) rotate(14deg) rotateY(360deg) rotateX(15deg);
-  }
-}
-@keyframes fallFromSky {
-  0% {
-    top: -90px;
-    opacity: 0;
-  }
-  6% {
-    opacity: 0.95;
-  }
-  92% {
-    opacity: 0.9;
-  }
-  100% {
-    top: 101%;
-    opacity: 0;
-  }
-}
-
-@keyframes leafSwayVariant1 {
-  0% {
-    transform: translateX(-28px) rotate(-26deg) rotateY(0deg);
+@keyframes subtleLeafBreeze {
+  0%, 100% {
+    transform: rotate(0deg);
   }
   50% {
-    transform: translateX(20px) rotate(16deg) rotateY(180deg);
-  }
-  100% {
-    transform: translateX(-20px) rotate(-14deg) rotateY(360deg);
+    transform: rotate(4deg) translateY(-1px);
   }
 }
 
-@keyframes leafSwayVariant2 {
-  0% {
-    transform: translateX(24px) rotate(28deg) rotateX(0deg);
-  }
-  50% {
-    transform: translateX(-26px) rotate(-18deg) rotateX(170deg);
-  }
-  100% {
-    transform: translateX(18px) rotate(20deg) rotateX(340deg);
-  }
-}
-
-@keyframes leafSwayVariant3 {
-  0% {
-    transform: translateX(-18px) rotate(-16deg) scale(0.9);
-  }
-  50% {
-    transform: translateX(30px) rotate(24deg) scale(1.08);
-  }
-  100% {
-    transform: translateX(-10px) rotate(-10deg) scale(0.95);
-  }
-}
-
-@keyframes leafSwayVariant4 {
-  0% {
-    transform: translateX(16px) rotate(-20deg) rotateZ(5deg);
-  }
-  50% {
-    transform: translateX(-32px) rotate(25deg) rotateZ(-8deg);
-  }
-  100% {
-    transform: translateX(22px) rotate(-12deg) rotateZ(4deg);
-  }
-}
-
-@keyframes leafSwayVariant5 {
-  0% {
-    transform: translateX(-30px) rotate(15deg) rotateY(30deg);
-  }
-  50% {
-    transform: translateX(28px) rotate(-22deg) rotateY(210deg);
-  }
-  100% {
-    transform: translateX(-15px) rotate(10deg) rotateY(360deg);
-  }
+.vine-leaf-sprout.sprouted use {
+  animation: subtleLeafBreeze 7s ease-in-out infinite alternate;
 }
 
 /* --- STAGES (ORGANICALLY CONNECTED MILESTONES) --- */
@@ -2773,3 +2614,248 @@ textarea.form-control {
 
 /* End of motion system */
 /* End of motion system */
+
+/* ==========================================================================
+   FIXED NAVBAR TOP CLEARANCE & HERO VERTICAL OVERFLOW FIX
+   Prevents fixed navbar from overlapping hero badges, h1 titles, and excerpts
+   ========================================================================== */
+
+/* Base Hero & Page Header Resilience */
+.hero,
+.page-hero,
+.about-hero,
+.shop-hero,
+.tracking-hero-page,
+.journal-hero {
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Tablet Viewports (<= 992px and <= 768px) */
+@media (max-width: 992px) {
+  .hero,
+  .page-hero,
+  .about-hero,
+  .shop-hero,
+  .journal-hero {
+    padding-top: 130px !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .tracking-hero-page {
+    padding-top: 130px !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .site-main {
+    min-width: 0;
+  }
+}
+
+/* Mobile Viewports (<= 768px) */
+@media (max-width: 768px) {
+  .hero,
+  .page-hero,
+  .about-hero,
+  .shop-hero,
+  .journal-hero {
+    padding-top: 125px !important;
+    padding-bottom: 45px !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .tracking-hero-page {
+    padding-top: 125px !important;
+    padding-bottom: 45px !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .tracking-hero-content {
+    padding-top: 1rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .page-hero h1,
+  .hero-title,
+  .about-hero-copy h1 {
+    line-height: 1.25 !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .section-tag,
+  .hero-badge,
+  .badge {
+    margin-bottom: 0.85rem !important;
+  }
+}
+
+/* Extra Narrow Mobile Viewports (<= 480px) */
+@media (max-width: 480px) {
+  .hero,
+  .page-hero,
+  .about-hero,
+  .shop-hero,
+  .journal-hero {
+    padding-top: 115px !important;
+    padding-bottom: 40px !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .tracking-hero-page {
+    padding-top: 115px !important;
+    padding-bottom: 40px !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6.5vw, 2.2rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  .hero-description,
+  .about-hero-copy p,
+  .page-hero p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .section-tag,
+  .hero-badge,
+  .badge {
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   MOBILE NAVBAR & HAMBURGER MENU BUTTON VISIBILITY FIX
+   Ensures brand-logo, CTA button, and mobile-toggle always fit down to 290px
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .navbar .nav-container,
+  .navbar .container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+    gap: 8px !important;
+  }
+
+  /* Scale down logo slightly on mobile so it doesn't hog horizontal space */
+  .brand-logo {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .brand-logo img {
+    height: auto !important;
+    max-height: 44px !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+
+  /* Keep nav-actions compact and prevent overflow */
+  .nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Make the navbar CTA button compact on mobile */
+  .nav-actions .btn {
+    padding: 8px 12px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 1 !important;
+  }
+
+  /* Force the hamburger button to ALWAYS stay visible and never shrink */
+  .mobile-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #1f3322 !important;
+    font-size: 1.35rem !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    z-index: 1001 !important;
+  }
+
+  .mobile-toggle i {
+    display: inline-block !important;
+    font-size: 1.35rem !important;
+    color: #1f3322 !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Extra-narrow screens (under 360px like 294px-338px preview) */
+@media (max-width: 360px) {
+  .navbar .nav-container,
+  .navbar .container {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    gap: 6px !important;
+  }
+
+  .brand-logo img {
+    max-height: 36px !important;
+  }
+
+  .nav-actions {
+    gap: 6px !important;
+  }
+
+  .nav-actions .btn {
+    padding: 6px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .mobile-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 1.2rem !important;
+  }
+
+  .mobile-toggle i {
+    font-size: 1.2rem !important;
+  }
+}
