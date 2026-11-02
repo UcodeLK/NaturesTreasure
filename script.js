@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Natures Treasure - Interactive Script & Logic
    Pure By Nature | Agarwood Management & Artisanal Pure Oud Oil
    ========================================================================== */
@@ -610,19 +610,20 @@ function initFallingSkyAtmosphere() {
       } else {
         // Realistic Authentic US 100 Dollar Bill Banknote
         item.classList.add('bill-item');
+        const billGradId = `usBillGrad_${i}_${Math.random().toString(36).substr(2, 4)}`;
         const billWidth = 48 + (i % 5) * 5; // 48px to 68px
         const billHeight = Math.round(billWidth * 0.43); // 21px to 29px (authentic 2.33:1 US bill ratio)
         inner.innerHTML = `
           <svg width="${billWidth}" height="${billHeight}" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="usBillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="${billGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#EFF5ED" />
                 <stop offset="50%" stop-color="#E2EBE0" />
                 <stop offset="100%" stop-color="#D9E4D7" />
               </linearGradient>
             </defs>
             <!-- Banknote Parchment Base -->
-            <rect x="1" y="1" width="138" height="58" rx="2.5" fill="url(#usBillGrad)" stroke="#1B3822" stroke-width="1.4" />
+            <rect x="1" y="1" width="138" height="58" rx="2.5" fill="url(#${billGradId})" stroke="#1B3822" stroke-width="1.4" />
             <!-- Ornate Banknote Guilloche Borders -->
             <rect x="3.5" y="3.5" width="133" height="53" rx="1.5" fill="none" stroke="#264A2F" stroke-width="0.9" />
             <rect x="5.5" y="5.5" width="129" height="49" rx="1" fill="none" stroke="#3D6847" stroke-width="0.5" stroke-dasharray="2 1" />

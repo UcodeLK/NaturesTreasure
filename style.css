@@ -2261,6 +2261,110 @@ textarea.form-control {
   transition: stroke-dashoffset 0.08s linear;
 }
 
+/* --- ATMOSPHERIC FALLING SKY (FLOATING LEAVES, GOLDEN $ & BANKNOTES) --- */
+.falling-sky-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sky-fall-item {
+  position: absolute;
+  top: -120px;
+  pointer-events: none;
+  will-change: transform;
+  animation-name: skyFallDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes skyFallDown {
+  0% {
+    top: -5%;
+  }
+  100% {
+    top: 105%;
+  }
+}
+
+.sky-fall-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.sky-fall-item.dollar-item .sky-fall-inner span {
+  background: linear-gradient(180deg, #FCE1A2 0%, #E5BF7A 30%, #C99648 70%, #996820 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--accent-gold);
+  filter: drop-shadow(0 2px 4px rgba(45, 26, 2, 0.25));
+  display: inline-block;
+  line-height: 1;
+}
+
+.sky-fall-item.leaf-item .sky-fall-inner svg,
+.sky-fall-item.bill-item .sky-fall-inner svg {
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(20, 44, 17, 0.22));
+}
+
+.sway-variant-1 {
+  animation: skySway1 6.5s ease-in-out infinite alternate;
+}
+.sway-variant-2 {
+  animation: skySway2 7.8s ease-in-out infinite alternate;
+}
+.sway-variant-3 {
+  animation: skySway3 5.9s ease-in-out infinite alternate;
+}
+.sway-variant-4 {
+  animation: skySway4 8.4s ease-in-out infinite alternate;
+}
+.sway-variant-5 {
+  animation: skySway5 7.1s ease-in-out infinite alternate;
+}
+.sway-variant-6 {
+  animation: skySwayBill1 8.2s ease-in-out infinite alternate;
+}
+.sway-variant-7 {
+  animation: skySwayBill2 9.4s ease-in-out infinite alternate;
+}
+
+@keyframes skySway1 {
+  0% { transform: translateX(-22px) rotate(-18deg); }
+  100% { transform: translateX(22px) rotate(24deg); }
+}
+@keyframes skySway2 {
+  0% { transform: translateX(26px) rotate(15deg); }
+  100% { transform: translateX(-26px) rotate(-22deg); }
+}
+@keyframes skySway3 {
+  0% { transform: translateX(-18px) rotate(-28deg); }
+  100% { transform: translateX(28px) rotate(18deg); }
+}
+@keyframes skySway4 {
+  0% { transform: translateX(30px) rotate(22deg); }
+  100% { transform: translateX(-20px) rotate(-16deg); }
+}
+@keyframes skySway5 {
+  0% { transform: translateX(-25px) rotate(12deg); }
+  100% { transform: translateX(25px) rotate(-25deg); }
+}
+@keyframes skySwayBill1 {
+  0% { transform: translateX(-32px) rotate(-14deg) rotateX(18deg); }
+  100% { transform: translateX(32px) rotate(16deg) rotateX(-18deg); }
+}
+@keyframes skySwayBill2 {
+  0% { transform: translateX(34px) rotate(12deg) rotateY(20deg); }
+  100% { transform: translateX(-34px) rotate(-16deg) rotateY(-20deg); }
+}
+
 /* Botanical Leaf Sprout Micro-animations */
 .vine-leaf-sprout {
   opacity: 0;
