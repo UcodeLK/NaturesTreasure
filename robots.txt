@@ -1,5 +1,26 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /track-result.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /track-result.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /track-result.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /track-result.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /track-result.html
 
 Sitemap: https://naturestreasurelk.com/sitemap.xml

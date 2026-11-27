@@ -56,11 +56,13 @@
         "dateModified": "2026-03-15T10:00:00+05:30",
         "author": {
           "@type": "Organization",
+          "@id": "https://naturestreasurelk.com/#organization",
           "name": "Nature's Treasure Editorial Team",
           "url": "https://naturestreasurelk.com/about.html"
         },
         "publisher": {
           "@type": "Organization",
+          "@id": "https://naturestreasurelk.com/#organization",
           "name": "Nature's Treasure",
           "url": "https://naturestreasurelk.com/",
           "logo": {
@@ -146,13 +148,14 @@
         <img src="../1.png" alt="Nature's Treasure Logo">
       </a>
 
-      <nav>
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
           <li><a href="../index.html" class="nav-link">Home</a></li>
           <li><a href="../about.html" class="nav-link">About Us</a></li>
           <li><a href="../services.html" class="nav-link">Services</a></li>
           <li><a href="../agarwood.html" class="nav-link">Agarwood Trees</a></li>
           <li><a href="../shop.html" class="nav-link">Pure Oud Collection</a></li>
+          <li><a href="index.html" class="nav-link active">Journal</a></li>
           <li><a href="../track-order.html" class="nav-link">Track Order</a></li>
           <li><a href="../calculator.html" class="nav-link">ROI Calculator</a></li>
           <li><a href="../contact.html" class="nav-link">Contact Us</a></li>
@@ -202,21 +205,29 @@
 
           <!-- DIRECT ANSWER BOX (AEO) -->
           <div class="direct-answer-box">
-            <div class="direct-answer-label"><i class="fas fa-compass"></i> Direct Answer</div>
+            <div class="direct-answer-label">Editorial Summary</div>
             <p class="direct-answer-text">
-              Harvesting and processing agarwood is a meticulous, multi-stage artisanal procedure. In sustainable plantation forestry, trees that have completed their post-inoculation maturation cycle are felled and sectioned into manageable logs. Skilled carvers then use fine miniature chisels to peel away uninfected, odorless "white wood," liberating the dark, resinous heartwood veins which are subsequently sorted into incense-grade pieces, carving logs, or raw distillation material.
+              Harvesting and processing agarwood is a multi-stage manual craft. Once an inoculated plantation tree completes its 18 to 36+ month resin maturation cycle, the trunk is felled and sectioned into blocks. Skilled carvers then use fine curved gouges and chisels to remove uninfected, odorless "white wood," isolating the dark resinous veins for sorting into incense chips, sculptural pieces, or distillation stock.
             </p>
           </div>
 
-          <p>
-            While the biological creation of agarwood resin inside living Aquilaria trunks takes years of silent botanical activity, the transition from standing tree to finished aromatic product is a human art form. No industrial machine can separate precious agarwood resin from ordinary timber; the work requires the practiced eye and steady hand of seasoned artisans.
-          </p>
+          <nav class="article-toc" aria-label="Table of Contents">
+            <span class="article-toc-title">In This Article</span>
+            <ol class="article-toc-list">
+              <li><a href="#pre-harvest">1. Pre-Harvest Maturity Assessment</a></li>
+              <li><a href="#felling-sectioning">2. Felling &amp; Trunk Sectioning</a></li>
+              <li><a href="#white-wood-cleaning">3. Manual Carving ("Cleaning")</a></li>
+              <li><a href="#sorting-drying">4. Classification &amp; Shade Drying</a></li>
+              <li><a href="#faq">5. Frequently Asked Questions</a></li>
+              <li><a href="#references">6. References &amp; Sources</a></li>
+            </ol>
+          </nav>
 
           <p>
-            Examining the journey from harvest to finished classification illuminates why genuine agarwood demands such painstaking labor and why sustainable plantation management has revolutionized the trade.
+            Because agarwood resin forms in irregular vascular channels inside the pale sapwood of <em>Aquilaria</em> and <em>Gyrinops</em> trees, automated sawmill equipment cannot separate the fragrant heartwood from inert timber. Post-harvest processing relies on manual carving and visual grading.
           </p>
 
-          <h2>1. Pre-Harvest Assessment: Determining Maturity</h2>
+          <h2 id="pre-harvest">1. Pre-Harvest Assessment: Determining Maturity</h2>
 
           <p>
             In modern managed plantations, harvesting is never arbitrary. Before a tree is selected, forestry technicians conduct non-destructive examinations to verify resin maturation:
@@ -237,7 +248,7 @@
             <figcaption class="article-figcaption">Artisanal manual cleaning: Skilled workers use miniature curved chisels to carefully remove pale non-resinous timber fiber from delicate dark agarwood veins.</figcaption>
           </figure>
 
-          <h2>2. Tree Felling and Trunk Sectioning</h2>
+          <h2 id="felling-sectioning">2. Tree Felling and Trunk Sectioning</h2>
 
           <p>
             Once verified, the tree is harvested with surgical care. In sustainable operations, every portion of the tree is accounted for:
@@ -249,7 +260,7 @@
             <li><strong>Log Sectioning:</strong> The trunk is cut into manageable cylindrical logs (typically 0.5 to 1 meter in length) and transported to climate-controlled processing workshops.</li>
           </ol>
 
-          <h2>3. The Art of "Cleaning": Removing White Wood</h2>
+          <h2 id="white-wood-cleaning">3. The Art of "Cleaning": Removing White Wood</h2>
 
           <p>
             The most labor-intensive phase of agarwood production is known internationally as "cleaning" or "carving." A freshly sectioned log consists primarily of uninfected, soft, pale timber referred to in the trade as <em>white wood</em>.
@@ -272,10 +283,10 @@
             </p>
           </div>
 
-          <h2>4. Classification and Wood Sorting</h2>
+          <h2 id="sorting-drying">4. Classification, Wood Sorting, and Shade Drying</h2>
 
           <p>
-            After manual cleaning, the harvested material is divided into distinct categories based on density, form factor, and intended application:
+            After manual cleaning, the harvested material is divided into distinct categories based on density, form factor, and intended application (see <a href="how-much-agarwood-per-tree.html">How Much Agarwood Can One Tree Produce?</a>):
           </p>
 
           <div class="editorial-table-wrapper">
@@ -283,85 +294,88 @@
               <thead>
                 <tr>
                   <th>Category</th>
-                  <th>Visual & Physical Characteristics</th>
+                  <th>Visual &amp; Physical Characteristics</th>
                   <th>Primary Commercial Destination</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td data-label="Category"><strong>Sculptural Logs</strong></td>
-                  <td data-label="Visual & Physical Characteristics">Large, continuous pieces with striking natural contours, heavy weight, and dark resin ribbons.</td>
-                  <td data-label="Primary Commercial Destination">Private art collections, high-end display specimens, temple offerings.</td>
+                  <td data-label="Visual &amp; Physical Characteristics">Large, continuous pieces with natural contours, high density, and dark resin zones.</td>
+                  <td data-label="Primary Commercial Destination">Private collections, display specimens, ceremonial offerings.</td>
                 </tr>
                 <tr>
                   <td data-label="Category"><strong>Incense Chips</strong></td>
-                  <td data-label="Visual & Physical Characteristics">Thin flakes, shells, and carved slivers containing moderate to high resin saturation.</td>
-                  <td data-label="Primary Commercial Destination">Personal bukhoor, Japanese Koh-do ceremonies, tea ceremonies.</td>
+                  <td data-label="Visual &amp; Physical Characteristics">Thin flakes, shells, and carved slivers thoroughly cleaned of white wood.</td>
+                  <td data-label="Primary Commercial Destination">Traditional bukhoor and electric heater incense appreciation.</td>
                 </tr>
                 <tr>
                   <td data-label="Category"><strong>Bead / Carving Stock</strong></td>
-                  <td data-label="Visual & Physical Characteristics">Solid, dense blocks without interior voids or soft rot.</td>
-                  <td data-label="Primary Commercial Destination">Handcrafted prayer beads (malas), artistic Buddhist figurines.</td>
+                  <td data-label="Visual &amp; Physical Characteristics">Solid, dense blocks without interior voids or soft decay.</td>
+                  <td data-label="Primary Commercial Destination">Turned beads and small carvings.</td>
                 </tr>
                 <tr>
                   <td data-label="Category"><strong>Distillation Grade</strong></td>
-                  <td data-label="Visual & Physical Characteristics">Fragmented resin chips, shavings, and lower-density resin-infused fibers.</td>
-                  <td data-label="Primary Commercial Destination">Pulverized into wood meal for artisanal <a href="how-oud-oil-is-made.html">pure oud oil distillation</a>.</td>
+                  <td data-label="Visual &amp; Physical Characteristics">Fragmented resin chips, carving shavings, and lower-density resin-infused fibers.</td>
+                  <td data-label="Primary Commercial Destination">Ground into coarse wood meal for <a href="how-oud-oil-is-made.html">pure oud oil distillation</a>.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2>5. Drying and Stabilization</h2>
-
           <p>
-            Freshly harvested agarwood contains residual biological moisture and sap. If packaged damp, it can develop surface mold or sour off-notes.
-          </p>
-
-          <p>
-            Processed chips and logs are placed on raised drying racks in shaded, well-ventilated drying rooms. Direct sunlight is strictly avoided, as solar UV exposure and excessive heat cause volatile aromatic top-notes to evaporate. Gradual drying over several weeks stabilizes moisture content below 10% to 12%, ensuring decades of aromatic longevity.
+            Freshly harvested agarwood contains residual moisture. Processed chips and logs are placed on shaded, ventilated drying racks away from direct sunlight so surface moisture stabilizes below 10–12% without evaporating volatile aromatic compounds.
           </p>
 
           <!-- CONTEXTUAL PRODUCT BLOCK -->
           <div class="contextual-product-block">
             <div class="contextual-product-info">
-              <h4>Transparent Plantation Stewardship</h4>
-              <p>Explore how Nature's Treasure manages Aquilaria trees from sapling cultivation to artisanal distillation.</p>
+              <h4>Managed Plantation Stewardship</h4>
+              <p>Explore how Nature’s Treasure manages Aquilaria trees from sapling establishment through harvesting and distillation.</p>
             </div>
             <a href="../services.html" class="btn btn-primary contextual-product-btn">View Forestry Services</a>
           </div>
 
           <!-- FAQ SECTION (AEO) -->
-          <section class="article-faq-section">
+          <section class="article-faq-section" id="faq">
             <h2 class="faq-section-title">Frequently Asked Questions About Agarwood Harvesting</h2>
 
             <div class="faq-item">
-              <div class="faq-question"><i class="fas fa-question-circle"></i> Can agarwood be harvested without cutting down the tree?</div>
+              <div class="faq-question">Can agarwood be harvested without cutting down the tree?</div>
               <p class="faq-answer">
-                In certain traditional systems, minor branch pruning or selective scraping can yield small resin chips from living trees. However, because high-grade resin forms deep within the interior trunk and taproot, commercial harvesting in managed plantations typically involves felling mature trees that have completed their multi-year resin maturation cycle, followed immediately by replanting.
+                While minor surface wounds on branches can be scraped on living trees, whole-tree plantation inoculation forms resin deep within the vertical vascular core of the trunk. Commercial plantation harvesting therefore involves felling mature trees after their post-inoculation cycle and replanting the estate.
               </p>
             </div>
 
             <div class="faq-item">
-              <div class="faq-question"><i class="fas fa-question-circle"></i> What is "white wood" in agarwood processing?</div>
+              <div class="faq-question">What is "white wood" in agarwood processing?</div>
               <p class="faq-answer">
-                "White wood" refers to the uninfected, pale, odorless timber of the Aquilaria tree that contains no resin. During processing, carvers painstakingly scrape and carve away this non-resinous wood to expose the dark, resinous veins underneath. Any remaining white wood dilutes fragrance and reduces value.
+                "White wood" refers to the uninfected, pale, odorless timber of the Aquilaria tree that contains no resin. During processing, carvers scrape away this non-resinous wood to expose the dark resinous heartwood underneath. Remaining white wood produces acrid smoke when heated and lowers chip grade.
               </p>
             </div>
 
             <div class="faq-item">
-              <div class="faq-question"><i class="fas fa-question-circle"></i> How is harvested agarwood separated for different uses?</div>
+              <div class="faq-question">How is harvested agarwood separated for different uses?</div>
               <p class="faq-answer">
-                Harvested wood is manually sorted into distinct grades: dense, dark, aesthetically shaped pieces are retained as ornamental display specimens or premium incense wood; thinner resin flakes become commercial incense chips; and lower-density or fragmented resinous fibers are pulverized for pure oud oil distillation.
+                Harvested wood is sorted by resin density and shape: thoroughly cleaned, dense pieces become incense chips or collector specimens, while carving shavings and lower-density resinous wood are ground into powder for steam or hydro-distillation into oud oil.
               </p>
             </div>
 
             <div class="faq-item">
-              <div class="faq-question"><i class="fas fa-question-circle"></i> What tools are used to carve and clean raw agarwood?</div>
+              <div class="faq-question">What tools are used to carve and clean raw agarwood?</div>
               <p class="faq-answer">
-                Artisans use specialized miniature woodworking tools, including fine curved gouges, hand-sharpened chisels, razor scalpels, and stiff bristle brushes, allowing them to follow the intricate natural contours of resin veins without damaging the brittle aromatic core.
+                Artisans use miniature woodworking tools—including curved hand gouges, narrow chisels, hooked scrapers, and stiff brushes—to follow irregular internal resin veins without breaking the brittle resin core.
               </p>
             </div>
+          </section>
+
+          <!-- REFERENCES & SOURCES -->
+          <section class="article-references-section" id="references">
+            <h2 class="references-title">References &amp; Official Sources</h2>
+            <ol class="references-list">
+              <li>Barden, A., Anak, N. A., Mulliken, T., &amp; Song, M. (2000). <em>Heart of the Matter: Agarwood Use and Trade and CITES Implementation for Aquilaria malaccensis</em>. TRAFFIC International (<a href="https://cites.org/" target="_blank" rel="noopener noreferrer">cites.org</a>).</li>
+              <li>Sri Lanka Department of Forest Conservation &amp; Sri Lanka Customs (<a href="https://www.customs.gov.lk/" target="_blank" rel="noopener noreferrer">customs.gov.lk</a>) — Transport and harvesting permit frameworks for cultivated timber and forest produce.</li>
+            </ol>
           </section>
 
           <!-- EDITORIAL FOOTER -->
@@ -370,8 +384,8 @@
               <img src="../1.png" alt="Nature's Treasure Monogram">
             </div>
             <div class="editorial-meta-text">
-              <h4>Nature's Treasure Journal</h4>
-              <p>Published by the Nature's Treasure Editorial Desk. Dedicated to responsible forestry, educational transparency, and the appreciation of authentic agarwood and artisanal pure oud.</p>
+              <h4>Nature’s Treasure Editorial Desk</h4>
+              <p>Published by the Nature’s Treasure Editorial Team in consultation with our post-harvest processing and distillation specialists.</p>
             </div>
           </div>
 
