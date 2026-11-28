@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const loadingState = document.getElementById('loadingState');
 
   if (!invoiceNumber) {
-    window.location.href = 'track-order.html';
+    window.location.href = '../track-order/';
     return;
   }
 

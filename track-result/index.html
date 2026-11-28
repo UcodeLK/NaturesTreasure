@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details &amp; Tracking Results | Nature’s Treasure</title>
+  <meta name="description" content="Your Nature’s Treasure order tracking results and agarwood tree lifecycle progress.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://naturestreasurelk.com/track-order/">
+  <link rel="icon" type="image/png" href="../Favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/tracking.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-134YQQHSP4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-134YQQHSP4');
+  </script>
+</head>
+
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="../" class="brand-logo">
+        <img src="../1.png" alt="Nature's Treasure Logo" width="88" height="88">
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../" class="nav-link">Home</a></li>
+          <li><a href="../about/" class="nav-link">About Us</a></li>
+          <li><a href="../services/" class="nav-link">Services</a></li>
+          <li><a href="../agarwood/" class="nav-link">Agarwood Trees</a></li>
+          <li><a href="../shop/" class="nav-link">Pure Oud Collection</a></li>
+          <li><a href="../track-order/" class="nav-link active">Track Order</a></li>
+          <li><a href="../calculator/" class="nav-link">ROI Calculator</a></li>
+          <li><a href="../contact/" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary open-inquiry-modal" data-title="General Plantation & Oud Inquiry">
+          <i class="fas fa-seedling" aria-hidden="true"></i> Inquire Now
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" style="padding-top: 110px; background: var(--cream-bg);">
+
+    <!-- Result Header Strip -->
+    <div class="result-header-strip">
+      <h1 class="sr-only"
+        style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+        Order Tracking Results - Natures Treasure</h1>
+      <div class="container result-header-inner">
+        <a href="../track-order/" class="btn btn-outline btn-sm result-back-btn">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> Track Another Order
+        </a>
+        <div id="resultHeaderInfo">
+          <div class="result-header-loading"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Loading order...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beautiful Loading State -->
+    <div class="tracking-loading-page" id="loadingState">
+      <div class="tracking-loading-card">
+        <div class="loading-pulse-ring">
+          <div class="loading-icon-inner"><i class="fas fa-leaf" aria-hidden="true"></i></div>
+        </div>
+        <h2 class="loading-title">Tracing Your Order</h2>
+        <p class="loading-subtitle">Connecting to our plantation network...</p>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Results -->
+    <div class="container result-body" id="resultBody" style="display:none;">
+
+      <!-- Two column layout -->
+      <div class="result-grid" id="resultGrid">
+
+        <!-- LEFT: Order Info + Items -->
+        <div class="result-left">
+          <div class="tracking-card">
+            <h2 class="tracking-card-title"><i class="fas fa-receipt" aria-hidden="true"></i> Order Information</h2>
+            <div class="order-info-grid">
+              <div class="info-item">
+                <span class="info-label">Invoice Number</span>
+                <span class="info-value mono" id="resInvoice">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Customer Name</span>
+                <span class="info-value" id="resName">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Order Date</span>
+                <span class="info-value" id="resDate">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Payment Status</span>
+                <span class="info-value" id="resPayment">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Total Amount</span>
+                <span class="info-value bold gold" id="resTotal">-</span>
+              </div>
+              <div class="info-item" id="estDeliveryWrap" style="display:none;">
+                <span class="info-label">Est. Delivery</span>
+                <span class="info-value" id="resEstDelivery">-</span>
+              </div>
+            </div>
+
+            <div id="agarwoodDetails"
+              style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(110,73,53,0.1);">
+              <h3
+                style="font-size:1rem; color:var(--primary-green-dark); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                <i class="fas fa-leaf" style="color:var(--accent-gold);" aria-hidden="true"></i> Agarwood Source
+              </h3>
+              <div class="order-info-grid">
+                <div class="info-item">
+                  <span class="info-label">Plantation</span>
+                  <span class="info-value" id="resPlantation">-</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Tree / Batch</span>
+                  <span class="info-value mono" id="resTree">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Items -->
+          <div class="tracking-card">
+            <h2 class="tracking-card-title"><i class="fas fa-list" aria-hidden="true"></i> Order Items</h2>
+            <div class="items-table-wrapper">
+              <table class="tracking-items-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="resItemsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Timelines -->
+        <div class="result-right">
+
+          <!-- Agarwood Journey -->
+          <div class="tracking-card agarwood-journey-card" id="agarwoodJourneyCard">
+            <div class="journey-card-header">
+              <div class="journey-card-icon"><i class="fas fa-tree" aria-hidden="true"></i></div>
+              <div>
+                <h2 class="tracking-card-title" style="border:none; padding:0; margin:0; font-size:1.5rem;">Agarwood
+                  Journey</h2>
+                <p id="agarwoodStageSubtitle" class="journey-subtitle" style="margin:0;">Loading...</p>
+              </div>
+            </div>
+            <ul class="journey-timeline vertical" id="agarwoodTimeline">
+              <li data-stage="Plantation">
+                <div class="timeline-icon"><i class="fas fa-seedling" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>🌱 Plantation</h3>
+                  <p>Young agarwood trees planted and carefully established.</p>
+                </div>
+              </li>
+              <li data-stage="Tree Growth">
+                <div class="timeline-icon"><i class="fas fa-tree" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>🌳 Tree Growth</h3>
+                  <p>Trees grow and mature under careful plantation management.</p>
+                </div>
+              </li>
+              <li data-stage="Inoculation">
+                <div class="timeline-icon"><i class="fas fa-syringe" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>🌿 Inoculation</h3>
+                  <p>A managed inoculation process begins resin formation within the tree.</p>
+                </div>
+              </li>
+              <li data-stage="Resin Development">
+                <div class="timeline-icon"><i class="fas fa-droplet" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>🪵 Resin Development</h3>
+                  <p>Valuable agarwood resin develops naturally within the wood.</p>
+                </div>
+              </li>
+              <li data-stage="Harvesting">
+                <div class="timeline-icon"><i class="fas fa-axe" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>🌳 Harvesting</h3>
+                  <p>Selected trees harvested at the appropriate stage of development.</p>
+                </div>
+              </li>
+              <li data-stage="Steam Distillation">
+                <div class="timeline-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>💧 Steam Distillation</h3>
+                  <p>Agarwood processed through steam distillation to extract precious oil.</p>
+                </div>
+              </li>
+              <li data-stage="Luxury Wood Products">
+                <div class="timeline-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>✨ Luxury Wood Products</h3>
+                  <p>The journey culminates in carefully crafted luxury agarwood products.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Order Status -->
+          <div class="tracking-card" id="orderDeliveryCard">
+            <div class="journey-card-header">
+              <div class="journey-card-icon green"><i class="fas fa-box-open" aria-hidden="true"></i></div>
+              <div>
+                <h2 class="tracking-card-title" style="border:none; padding:0; margin:0; font-size:1.5rem;">Order Status
+                </h2>
+                <p id="orderStatusSubtitle" class="journey-subtitle" style="margin:0;">Loading...</p>
+              </div>
+            </div>
+            <ul class="journey-timeline vertical" id="orderTimeline">
+              <li data-status="Order Placed">
+                <div class="timeline-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Order Placed</h3>
+                  <p>Your order has been received and confirmed.</p>
+                </div>
+              </li>
+              <li data-status="Processing">
+                <div class="timeline-icon"><i class="fas fa-cogs" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Processing</h3>
+                  <p>Your order is being prepared for dispatch.</p>
+                </div>
+              </li>
+              <li data-status="Packed">
+                <div class="timeline-icon"><i class="fas fa-box" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Packed</h3>
+                  <p>Your order has been securely packaged.</p>
+                </div>
+              </li>
+              <li data-status="Shipped">
+                <div class="timeline-icon"><i class="fas fa-truck-fast" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Shipped</h3>
+                  <p>Your order is on its way.</p>
+                </div>
+              </li>
+              <li data-status="Out for Delivery">
+                <div class="timeline-icon"><i class="fas fa-motorcycle" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Out for Delivery</h3>
+                  <p>Your order is out for delivery today.</p>
+                </div>
+              </li>
+              <li data-status="Delivered">
+                <div class="timeline-icon"><i class="fas fa-house-chimney" aria-hidden="true"></i></div>
+                <div class="timeline-content">
+                  <h3>Delivered</h3>
+                  <p>Your order has been delivered. Enjoy!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div class="container" id="errorState" style="display:none; text-align:center; padding: 5rem 2rem;">
+      <div style="font-size:4rem; margin-bottom:1rem;">🔍</div>
+      <h2 style="font-family:var(--font-heading); color:var(--primary-green-dark); margin-bottom:1rem;">Order Not Found
+      </h2>
+      <p style="color:var(--text-muted); margin-bottom:2rem;">Sorry, we couldn't find an order with that invoice
+        number.<br>Please double-check and try again.</p>
+      <a href="../track-order/" class="btn btn-gold"><i class="fas fa-search" aria-hidden="true"></i> Try Another Invoice</a>
+    </div>
+
+    <!-- MODAL INQUIRY WINDOW -->
+    <div class="modal" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close inquiry modal"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <h2 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--primary-green-dark);">Order
+          Inquiry</h2>
+        <p id="modalBodyText" style="margin-bottom: 1.75rem; font-size: 0.95rem;">Connect with our plantation specialists
+          to discuss your custom Agarwood tree package.</p>
+
+        <form id="modalForm">
+          <div class="form-group">
+            <label class="form-label" for="m_name">Your Name</label>
+            <input type="text" id="m_name" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="m_email">Email / Phone</label>
+            <input type="text" id="m_email" class="form-control" placeholder="Email or Phone Number" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="m_notes">Notes / Desired Trees / Quantity</label>
+            <textarea id="m_notes" class="form-control" placeholder="Specify your inquiry details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%;">
+            Submit Inquiry via WhatsApp <i class="fas fa-check" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem;">
+            <img src="../1.png" alt="Nature's Treasure Logo" style="height: 56px;" width="56" height="56" loading="lazy" decoding="async">
+            <span style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #FFFFFF;">Nature’s
+              Treasure</span>
+          </div>
+          <p>
+            Nature’s Treasure specializes in managed <em>Aquilaria</em> agarwood cultivation in Sri Lanka and undiluted pure oud oil distillation utilizing specialized Thailand Inoculation Technology.
+          </p>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <a href="https://wa.me/94775676444" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Nature's Treasure"
+              style="color: var(--accent-gold-light); font-size: 1.4rem;"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="tel:+94770788806" aria-label="Call Nature's Treasure" style="color: var(--accent-gold-light); font-size: 1.3rem;"><i
+                class="fas fa-phone" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Quick Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="../">Home</a></li>
+            <li><a href="../about/">About Us</a></li>
+            <li><a href="../services/">Services</a></li>
+            <li><a href="../agarwood/">Agarwood Trees</a></li>
+            <li><a href="../shop/">Pure Oud Collection</a></li>
+            <li><a href="../track-order/">Track Order</a></li>
+            <li><a href="../calculator/">ROI Calculator (LKR)</a></li>
+            <li><a href="../contact/">Contact Us</a></li>
+            <li><a href="../journal/">Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Direct Contacts</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+94770788806">Direct Desk: +94 77 078 8806</a></li>
+            <li><a href="https://wa.me/94775676444" target="_blank" rel="noopener noreferrer">WhatsApp: +94 77 567 6444</a></li>
+            <li><a href="../contact/">Plantation Visit Booking</a></li>
+            <li><a href="../privacy-policy/">Privacy Policy</a></li>
+            <li><a href="../terms/">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Sustainable Agroforestry</h3>
+          <p style="font-size: 0.88rem; color: rgba(248,242,233,0.85); margin-bottom: 1rem;">
+            Every cultivated <em>Aquilaria</em> tree managed on private agricultural land supports sustainable reforestation while relieving harvesting pressure on native forest reserves.
+          </p>
+          <div
+            style="display: inline-block; background: rgba(201,150,72,0.18); padding: 0.6rem 1rem; border-radius: var(--radius-sm); color: var(--accent-gold-light); font-size: 0.82rem; font-weight: 600;">
+            <i class="fas fa-seedling" aria-hidden="true"></i> Wealth by Nature
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Nature’s Treasure - Pure By Nature. All Rights Reserved. &nbsp;|&nbsp; <a href="../privacy-policy/">Privacy Policy</a> &nbsp;|&nbsp; <a href="../terms/">Terms &amp; Conditions</a></div>
+        <div><a href="https://universalcode.site" target="_blank" rel="noopener noreferrer">Designed and Developed by UCODE</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/tracking.js" defer></script>
+</body>
+
+</html>

@@ -19,7 +19,7 @@
   --ed-border: #E9DDCE;
   --ed-text-ink: #1F2620;
   --ed-text-body: #2C342D;
-  --ed-text-muted: #5C645D;
+  --ed-text-muted: #4A544B;
   --ed-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --ed-font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -206,7 +206,10 @@ body.journal-page,
   background: none;
   border: none;
   border-bottom: 1.5px solid transparent;
-  padding: 0.25rem 0;
+  padding: 0.45rem 0.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--ed-font-sans);
   font-size: 0.84rem;
   font-weight: 500;
